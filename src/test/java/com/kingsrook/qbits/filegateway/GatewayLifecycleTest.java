@@ -397,7 +397,8 @@ class GatewayLifecycleTest
       OpenSSHKeyPairResourceWriter.INSTANCE.writePrivateKey(pair, "test", null, output);
       String pem = output.toString(StandardCharsets.UTF_8);
       var parsed = FileGatewayRuntime.hostKey(config, name -> name.equals("TEST_HOST_KEY") ? pem : null);
-      assertThat(KeyUtils.compareKeyPairs(pair, parsed)).isTrue();
+      assertThat(KeyUtils.compareKeys(pair.getPublic(), parsed.getPublic())).isTrue();
+      assertThat(org.apache.sshd.common.util.security.SecurityUtils.compareEDDSAPrivateKeys(pair.getPrivate(), parsed.getPrivate())).isTrue();
       assertThatThrownBy(() -> FileGatewayRuntime.hostKey(config, name -> "invalid")).isInstanceOf(Exception.class);
       try(var h = new FileGatewayTestServer())
       {
