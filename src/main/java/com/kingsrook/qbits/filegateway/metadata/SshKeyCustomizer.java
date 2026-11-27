@@ -42,6 +42,7 @@ import com.kingsrook.qqq.backend.core.model.statusmessages.BadInputStatusMessage
 import org.apache.sshd.common.config.keys.KeyUtils;
 import org.apache.sshd.common.config.keys.PublicKeyEntry;
 import org.apache.sshd.common.digest.BuiltinDigests;
+import org.apache.sshd.common.util.security.SecurityUtils;
 
 
 /*******************************************************************************
@@ -68,6 +69,10 @@ public class SshKeyCustomizer implements TableCustomizerInterface
             PublicKey key = PublicKeyEntry.parsePublicKeyEntry(text).resolvePublicKey(null, Map.of(), null);
             String type = KeyUtils.getKeyType(key);
             int bits = KeyUtils.getKeySize(key);
+            if(bits < 0 && "ssh-ed25519".equals(type))
+            {
+               bits = SecurityUtils.getEDDSAKeySize(key);
+            }
             if(!("ssh-ed25519".equals(type) || type.startsWith("ecdsa-sha2-nistp") || ("ssh-rsa".equals(type) && bits >= 3072)))
             {
                throw (new IllegalArgumentException("Unsupported key type or size"));
