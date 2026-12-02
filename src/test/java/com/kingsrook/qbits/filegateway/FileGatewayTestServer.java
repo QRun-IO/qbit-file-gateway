@@ -218,7 +218,7 @@ public class FileGatewayTestServer implements AutoCloseable
                throw (new io.javalin.http.HttpResponseException(exportFailureStatus, "Export failure test"));
             }
          }))
-         .withStrictUiApiRoutes(true).withMiddlewareVersionList(List.of(new MiddlewareVersionV1()));
+         .withServeLegacyUnversionedMiddlewareAPI(true).withStrictUiApiRoutes(true).withMiddlewareVersionList(List.of(new MiddlewareVersionV1()));
       http.start();
       runtime = sftp ? FileGatewayRuntime.startForTest(instance, http, config, KeyUtils.generateKeyPair("ecdsa-sha2-nistp256", 256), clock, Duration.ofHours(1), store) : null;
       if(!sftp)
