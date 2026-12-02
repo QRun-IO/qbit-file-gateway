@@ -32,6 +32,7 @@ import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.middleware.javalin.specs.invoke.UiApiInProcessSessions;
 import com.kingsrook.qqq.openapi.model.HttpMethod;
 import org.apache.sshd.common.config.keys.KeyUtils;
+import org.apache.sshd.common.util.security.SecurityUtils;
 import org.apache.sshd.sftp.client.SftpClient;
 import org.apache.sshd.sftp.client.SftpClientFactory;
 import org.apache.sshd.sftp.common.SftpConstants;
@@ -306,6 +307,52 @@ class SftpIntegrationTest
       assertThat(CidrMatcher.matches("::1", "::1/128")).isTrue();
       assertThat(CidrMatcher.matches("127.0.0.1", "::1/128")).isFalse();
       assertThat(CidrMatcher.matches("127.0.0.1", "localhost/32")).isFalse();
+   }
+
+
+
+   /*******************************************************************************
+    ** Ed25519 host and user key authentication works via BouncyCastle without
+    ** net.i2p.crypto:eddsa on the classpath.
+    *******************************************************************************/
+   @Test
+   void ed25519HostAndUserKeysAuthenticateViaBouncyCastle() throws Exception
+   {
+      assertThat(SecurityUtils.isEDDSACurveSupported()).isTrue();
+      assertThat(SecurityUtils.isBouncyCastleRegistered()).isTrue();
+      assertThat(SecurityUtils.isNetI2pCryptoEdDSARegistered()).isFalse();
+
+      KeyPair hostKey = KeyUtils.generateKeyPair("ssh-ed25519", 256);
+      KeyPair userKey = pair();
+      assertThat(KeyUtils.getKeyType(hostKey.getPublic())).isEqualTo("ssh-ed25519");
+      assertThat(KeyUtils.getKeyType(userKey.getPublic())).isEqualTo("ssh-ed25519");
+
+      try(var h = new FileGatewayTestServer(java.time.Clock.systemUTC(), ignored ->
+      {
+         // Use default metadata with an Ed25519 host key runtime.
+      }, 0, false, false))
+      {
+         var account = h.account("alice", "A");
+         var storedKey = h.key(account, userKey);
+         assertThat(storedKey.getValueString("keyType")).isEqualTo("ssh-ed25519");
+         assertThat(storedKey.getValueInteger("keyBits")).isEqualTo(256);
+
+         var ed25519Config = new FileGatewayQBitConfig().withSftpEnabled(true).withSftpPort(0);
+         try(var ed25519Runtime = FileGatewayRuntime.startForTest(h.instance, h.http, ed25519Config, hostKey, java.time.Clock.systemUTC(), Duration.ofHours(1), h.store))
+         {
+            int port = ed25519Runtime.getProtocol().getPort();
+            try(var session = h.client.connect("alice", "127.0.0.1", port).verify(Duration.ofSeconds(10)).getSession())
+            {
+               session.addPublicKeyIdentity(userKey);
+               session.auth().verify(Duration.ofSeconds(10));
+               assertThat(session.isAuthenticated()).isTrue();
+               try(var sftp = SftpClientFactory.instance().createSftpClient(session))
+               {
+                  assertThat(names(sftp, "/")).contains("testapp");
+               }
+            }
+         }
+      }
    }
 
 
