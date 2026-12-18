@@ -91,14 +91,14 @@ directory is empty. The host supplies RDBMS; `qqq-backend-module-rdbms` must rem
 
 ## Code style
 
-3-space indent, next-line braces, `return (x);`, flower-box Javadoc on classes and methods, fluent `withX()` setters. Follow `checkstyle/` and `CODE_STYLE.md`.
+3-space indent, next-line braces, `return (x);`, flower-box Javadoc on classes and methods, fluent `withX()` setters. The shared parent enforces Checkstyle.
 
 ## Dependencies
 
-Parent: `com.kingsrook:qbit-build-parent:2.0.0`. QQQ BOM: `4.1.0-RC.7` (first release with QRun-IO/qqq#1170); never a SNAPSHOT.
+The shared parent `com.kingsrook:qbit-build-parent:3.0.0-RC.1` supplies QQQ `4.3.0-RC.1` and Checkstyle. Use the staged Object Storage `0.2.0-RC.2` API.
 Only allow-listed qbit API artifacts (`qbit-object-storage` `api` package) may be depended on.
 Notifications go through core `QAlerts.notify`, never qbit-alerts classes.
 
-## Release flow
+## Local verification
 
-CircleCI uses `kingsrook/qqq-orb@0.6.8`: develop publishes SNAPSHOTs, release/* publishes RCs, and only `vX.Y.Z` GA tags publish releases. RC automation uses workflow_dispatch or a merged develop PR labelled `release:rc`. Feature branches start from develop and return by PR. Never push `hotfix/*` or `release/*` branches by hand; never publish manually.
+Use the Maven wrapper on Java 21. The pinned Gitea workflow verifies the candidate with publication disabled. Start feature branches from develop and return by pull request. Never push `hotfix/*` or `release/*` branches by hand. Never publish manually.

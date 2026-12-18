@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2026 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2026.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -27,6 +32,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Random;
 import com.kingsrook.qbits.filegateway.metadata.FileGatewayTables;
+import com.kingsrook.qqq.backend.core.logging.QLogger;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.apache.sshd.common.config.keys.KeyUtils;
 
@@ -38,6 +44,8 @@ import org.apache.sshd.common.config.keys.KeyUtils;
  *******************************************************************************/
 public final class FileGatewayDemoServer
 {
+   private static final QLogger LOG = QLogger.getLogger(FileGatewayDemoServer.class);
+
    private static final List<String> FILES = List.of("orders-2026-10-13.csv", "inventory.xlsx", "returns.csv", "price-update.csv", "partners.csv", "shipments-week41.csv");
 
 
@@ -59,7 +67,7 @@ public final class FileGatewayDemoServer
       int port = args.length > 0 ? Integer.parseInt(args[0]) : 8099;
       FileGatewayTestServer.TestAuthentication.grantAllToUiSessions = true;
       FileGatewayTestServer server = start(port);
-      System.out.println("File gateway demo: http://localhost:" + port + "/app/file_gateway");
+      LOG.info("File gateway demo: http://localhost:" + port + "/app/file_gateway");
       Thread.currentThread().join();
       server.close();
    }

@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -50,10 +55,16 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @ExtendWith(NoDiskExtension.class)
 class PgpIntegrationTest
 {
+   /***************************************************************************
+    ** Hold the public and private keys for one test.
+    **************************************************************************/
    record Keys(String publicKey, String privateKey)
    {
    }
 
+   /***************************************************************************
+    ** Generate a fresh key pair for a transfer.
+    **************************************************************************/
    static Keys keys() throws Exception
    {
       var generator = KeyPairGenerator.getInstance("RSA");
@@ -77,6 +88,9 @@ class PgpIntegrationTest
       return (new Keys(publicBytes.toString(StandardCharsets.UTF_8), privateBytes.toString(StandardCharsets.UTF_8)));
    }
 
+   /***************************************************************************
+    ** Check encrypted uploads and rejection of malformed data and invalid accounts.
+    **************************************************************************/
    @Test
    void encryptedBulkUploadInvalidCiphertextAndAccountValidation() throws Exception
    {
@@ -124,6 +138,9 @@ class PgpIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Compare decrypted generated files and outbox downloads with their source bytes.
+    **************************************************************************/
    @Test
    void encryptedGeneratedAndOutboxDownloadsMatchPlaintext() throws Exception
    {
@@ -162,6 +179,9 @@ class PgpIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Enforce integrity checks and the size limit on decrypted content.
+    **************************************************************************/
    @Test
    void integrityAndPlaintextSizeAreEnforced() throws Exception
    {

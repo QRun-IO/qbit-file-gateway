@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -69,6 +74,7 @@ class GatewayLifecycleTest
       /*******************************************************************************
        ** Get zone.
        *******************************************************************************/
+
       public ZoneId getZone()
       {
          return (ZoneOffset.UTC);
@@ -237,6 +243,7 @@ class GatewayLifecycleTest
                         .withProcessName(com.kingsrook.qbits.filegateway.metadata.FileGatewayProcesses.END_SESSION).withRecords(List.of(connection)),
                      new com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput());
                }
+               default -> throw new AssertionError("Unexpected reason " + reason);
             }
             h.runtime.getProtocol().getAuthenticator().poll();
             session.waitFor(Set.of(ClientSession.ClientSessionEvent.CLOSED), Duration.ofSeconds(5));

@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -65,6 +70,9 @@ class PhaseEIntegrationTest
    static int downloaded;
    static boolean failCallback;
 
+   /***************************************************************************
+    ** Accept files for the test inbox.
+    **************************************************************************/
    public static class Consumer implements FileGatewayConsumer
    {
       @Override
@@ -95,12 +103,18 @@ class PhaseEIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Create a named endpoint for an account.
+    **************************************************************************/
    static QRecord alias(FileGatewayTestServer h, String name, String path, String kind, QRecord account) throws Exception
    {
       return (h.audit.insert(FileGatewayTables.ALIAS, new QRecord().withValue("name", name).withValue("path", path).withValue("kind", kind)
          .withValue("accountId", account == null ? null : account.getValue("id")).withValue("consumerName", "partner")));
    }
 
+   /***************************************************************************
+    ** Collect the entries visible through the SFTP session.
+    **************************************************************************/
    static List<String> names(SftpClient sftp, String path) throws Exception
    {
       List<String> names = new ArrayList<>();
@@ -114,6 +128,9 @@ class PhaseEIntegrationTest
       return (names);
    }
 
+   /***************************************************************************
+    ** Read the entire remote file through the client.
+    **************************************************************************/
    static byte[] read(SftpClient sftp, String path) throws Exception
    {
       try(var input = sftp.read(path))
@@ -122,6 +139,9 @@ class PhaseEIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Check endpoint visibility and upload paths inside the restricted directory.
+    **************************************************************************/
    @Test
    void endpointsChrootVisibilityBulkAndInbox() throws Exception
    {
@@ -172,6 +192,9 @@ class PhaseEIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Validate endpoint definitions and their presentation.
+    **************************************************************************/
    @Test
    void endpointValidationAndView() throws Exception
    {
@@ -200,6 +223,9 @@ class PhaseEIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Exercise outbox delivery and retry.
+    **************************************************************************/
    @Test
    void outboxLifecycleAndRetry() throws Exception
    {
@@ -252,10 +278,16 @@ class PhaseEIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Check outbox and home integrations while the SFTP listener is stopped.
+    **************************************************************************/
    @Test
    void outboxWithoutRunningSftpAndHomeAndIntegrations() throws Exception
    {
-      try(var h = new FileGatewayTestServer(Clock.systemUTC(), instance -> { }, 0, false, false))
+      try(var h = new FileGatewayTestServer(Clock.systemUTC(), instance ->
+      {
+         // No additional metadata for this host.
+      }, 0, false, false))
       {
          assertThat(FileGatewayOutbox.isAvailable()).isTrue();
          FileGatewayOutbox.setProvider(new OutboxService(h.instance, h.store, h.config, Clock.systemUTC()));

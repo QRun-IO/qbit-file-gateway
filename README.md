@@ -1,5 +1,7 @@
 # QBit File Gateway
 
+> Local candidate `0.1.0-RC.9` uses Java 21, QQQ `4.3.0-RC.1`, QBit parent `3.0.0-RC.1` and Object Storage `0.2.0-RC.2`. Stage these artifacts locally. The pinned Gitea workflow runs verification with publication disabled.
+
 An SSH-key-only SFTP server that presents a QQQ application's permitted apps and tables as a
 virtual folder tree. Application metadata and saved objects are read through the spec-defined
 `/qqq/v1` UI API as the signed-in user, using `UiApiInvoker` on channel `sftp`.
@@ -13,11 +15,11 @@ or spool is used by the gateway. See [the approved design](docs/DESIGN.md).
 ## Requirements
 
 Java 21, Apache MINA SSHD 2.16.0, and the QQQ 4.1 invoker APIs. The host supplies the RDBMS
-backend, qbit-object-storage 0.1.0-RC.2, and core saved bulk-load profile, saved view and saved
+backend, qbit-object-storage 0.2.0-RC.2, and core saved bulk-load profile, saved view and saved
 report metadata. The gateway's
 RDBMS module dependency is test-scoped. Maven 3.9.11 is pinned by the wrapper.
 
-QQQ is pinned to `4.1.0-RC.7`, the first release with the UiApiInvoker in-process sessions,
+QQQ `4.3.0-RC.1` includes the UiApiInvoker in-process sessions,
 streams and multipart (QRun-IO/qqq#1170).
 
 ## Install
@@ -26,7 +28,7 @@ streams and multipart (QRun-IO/qqq#1170).
 <dependency>
    <groupId>com.kingsrook.qbits</groupId>
    <artifactId>qbit-file-gateway</artifactId>
-   <version>0.1.0-SNAPSHOT</version>
+   <version>0.1.0-RC.9</version>
 </dependency>
 ```
 
@@ -372,3 +374,12 @@ is excluded from the working-tree snapshot.
 ## License
 
 [Apache License 2.0](LICENSE). Copyright Kingsrook, LLC.
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `bash ./mvnw -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-file-gateway:0.1.0-RC.9` to a test application. The entry point is `com.kingsrook.qbits.filegateway.FileGatewayQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

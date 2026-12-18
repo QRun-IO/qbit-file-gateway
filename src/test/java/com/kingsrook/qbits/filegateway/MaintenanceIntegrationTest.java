@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -47,6 +52,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @ExtendWith(NoDiskExtension.class)
 class MaintenanceIntegrationTest
 {
+   /***************************************************************************
+    ** Verify each retention rule preserves recent records.
+    **************************************************************************/
    @Test
    void everyRetentionRuleAndFreshRowsSurvive() throws Exception
    {
@@ -105,6 +113,9 @@ class MaintenanceIntegrationTest
 
 
 
+   /***************************************************************************
+    ** Exercise review results and revoke an active connection.
+    **************************************************************************/
    @Test
    void reviewResultAndLiveRevocation() throws Exception
    {
@@ -141,6 +152,9 @@ class MaintenanceIntegrationTest
       }
    }
 
+   /***************************************************************************
+    ** Apply a maintenance action to one selected record.
+    **************************************************************************/
    private void apply(FileGatewayTestServer h, String action, QRecord row) throws Exception
    {
       QContext.init(h.instance, new QSession().withPermissions(Set.of("file_gateway.admin")));

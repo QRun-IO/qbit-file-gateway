@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -39,6 +44,7 @@ public class MemoryGatewayObjectStore implements GatewayObjectStore
    /*******************************************************************************
     ** Test fixture operation.
     *******************************************************************************/
+
    public Receipt put(String key, InputStream content) throws IOException
    {
       try
@@ -55,6 +61,7 @@ public class MemoryGatewayObjectStore implements GatewayObjectStore
    /*******************************************************************************
     ** Test fixture operation.
     *******************************************************************************/
+
    public InputStream open(String key) throws IOException
    {
       byte[] bytes = objects.get(key);
@@ -67,6 +74,7 @@ public class MemoryGatewayObjectStore implements GatewayObjectStore
    /*******************************************************************************
     ** Test fixture operation.
     *******************************************************************************/
+
    public InputStream openRange(String key, long start, long end) throws IOException
    {
       try(var in = open(key))
@@ -78,6 +86,7 @@ public class MemoryGatewayObjectStore implements GatewayObjectStore
    /*******************************************************************************
     ** Test fixture operation.
     *******************************************************************************/
+
    public void copy(String source, String destination) throws IOException
    {
       try(var in = open(source))
@@ -88,6 +97,7 @@ public class MemoryGatewayObjectStore implements GatewayObjectStore
    /*******************************************************************************
     ** Test fixture operation.
     *******************************************************************************/
+
    public void delete(String key)
    {
       objects.remove(key);

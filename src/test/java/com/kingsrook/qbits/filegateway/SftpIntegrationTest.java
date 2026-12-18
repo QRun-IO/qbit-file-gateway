@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -218,6 +223,11 @@ class SftpIntegrationTest
                h.audit.update("file_gateway_account", new QRecord().withValue("id", account.getValue("id")).withValue("allowedCidrs", "192.0.2.0/24"));
                outcome = "IP_DENIED";
             }
+            case "unknown", "permission" ->
+            {
+               // These scenarios use the offered key or account permissions set outside the switch.
+            }
+            default -> throw new AssertionError("Unexpected scenario " + scenario);
          }
          KeyPair offered = scenario.equals("unknown") ? pair() : key;
          assertThatThrownBy(() -> h.login("alice", offered)).isInstanceOf(Exception.class);

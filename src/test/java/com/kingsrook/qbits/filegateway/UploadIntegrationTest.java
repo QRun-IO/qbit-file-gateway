@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -57,6 +62,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/******************************************************************************
+ ** Exercise uploads through the SFTP client and the background worker.
+ *****************************************************************************/
 @ExtendWith(NoDiskExtension.class)
 /*******************************************************************************
  ** Test fixture operation.
@@ -278,6 +286,7 @@ class UploadIntegrationTest
       /*******************************************************************************
        ** Test fixture operation.
        *******************************************************************************/
+
       public Result scan(InboundFile file) throws Exception
       {
          try(var in = file.openStream())
@@ -299,6 +308,7 @@ class UploadIntegrationTest
       /*******************************************************************************
        ** Test fixture operation.
        *******************************************************************************/
+
       public String getName()
       {
          return ("test-consumer");
@@ -306,6 +316,7 @@ class UploadIntegrationTest
       /*******************************************************************************
        ** Test fixture operation.
        *******************************************************************************/
+
       public FileAcceptance accept(InboundFile file) throws Exception
       {
          count++;
@@ -329,6 +340,7 @@ class UploadIntegrationTest
       /*******************************************************************************
        ** Test fixture operation.
        *******************************************************************************/
+
       public Instant instant()
       {
          return (now);
@@ -336,6 +348,7 @@ class UploadIntegrationTest
       /*******************************************************************************
        ** Test fixture operation.
        *******************************************************************************/
+
       public ZoneId getZone()
       {
          return (ZoneOffset.UTC);
@@ -343,6 +356,7 @@ class UploadIntegrationTest
       /*******************************************************************************
        ** Test fixture operation.
        *******************************************************************************/
+
       public Clock withZone(ZoneId zone)
       {
          return (this);
@@ -350,6 +364,7 @@ class UploadIntegrationTest
       /*******************************************************************************
        ** Test fixture operation.
        *******************************************************************************/
+
       void advance(Duration by)
       {
          now = now.plus(by);
